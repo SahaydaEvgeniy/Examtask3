@@ -11,7 +11,17 @@ namespace Examtask3
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new AppShell());
+            var shell = new AppShell();
+            var window = new Window(shell);
+            window.Stopped += (_, _) => SaveCurrentDraft(shell);
+            window.Destroying += (_, _) => SaveCurrentDraft(shell);
+            return window;
+        }
+
+        private static void SaveCurrentDraft(AppShell shell)
+        {
+            if (shell.CurrentPage is ViewingRequestPage requestPage)
+                requestPage.SaveDraft();
         }
     }
 }

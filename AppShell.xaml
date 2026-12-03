@@ -4,11 +4,21 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:Examtask3"
-    Title="Examtask3">
+    Title="Каталог нерухомості">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <ShellContent
+            Title="Пошук"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="Search" />
+        <ShellContent
+            Title="Обране"
+            ContentTemplate="{DataTemplate local:FavoritesPage}"
+            Route="Favorites" />
+        <ShellContent
+            Title="Профіль"
+            ContentTemplate="{DataTemplate local:ProfilePage}"
+            Route="Profile" />
+    </TabBar>
 
 </Shell>

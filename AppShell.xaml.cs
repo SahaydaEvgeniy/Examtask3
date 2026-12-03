@@ -5,6 +5,8 @@
         public AppShell()
         {
             InitializeComponent();
+            Routing.RegisterRoute(nameof(ListingDetailsPage), typeof(ListingDetailsPage));
+            Routing.RegisterRoute(nameof(ViewingRequestPage), typeof(ViewingRequestPage));
         }
     }
 }
